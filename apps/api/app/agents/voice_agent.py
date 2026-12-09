@@ -1,0 +1,1 @@
+"""Voice channel integration placeholder."""

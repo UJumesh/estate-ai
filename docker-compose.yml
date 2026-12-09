@@ -1,0 +1,14 @@
+# Development infrastructure scaffold.
+# Configure secrets and health checks before using in production.
+services:
+  mongodb:
+    image: mongo:7
+    container_name: estateai-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - estateai_mongodb_data:/data/db
+
+volumes:
+  estateai_mongodb_data:
