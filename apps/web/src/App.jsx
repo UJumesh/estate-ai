@@ -6,9 +6,26 @@ const initialLeads = [
   { name: "Amit Patel", property: "2 BHK Flat", budget: "₹45–55 L", status: "Qualified" },
   { name: "Neha Singh", property: "Commercial Space", budget: "₹80–95 L", status: "New" },
 ];
-
 function Dashboard({ onLogout, email }) {
   const [active, setActive] = useState("Overview");
+
+  const [leads, setLeads] = useState(initialLeads);
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("All");
+  const [showForm, setShowForm] = useState(false);
+  const [editingLead, setEditingLead] = useState(null);
+
+  const emptyForm = {
+    name: "",
+    email: "",
+    phone: "",
+    property: "",
+    budget: "",
+    status: "New",
+    notes: "",
+  };
+
+  const [form, setForm] = useState(emptyForm);
 
   const navItems = [
     ["Overview", "⌂"],
@@ -20,11 +37,84 @@ function Dashboard({ onLogout, email }) {
     ["Settings", "⚙"],
   ];
 
+  const statuses = ["New", "Contacted", "Qualified", "Converted"];
+
+  const filteredLeads = leads.filter((lead) => {
+    const query = search.toLowerCase();
+
+    const matchesSearch =
+      lead.name.toLowerCase().includes(query) ||
+      (lead.email || "").toLowerCase().includes(query) ||
+      lead.property.toLowerCase().includes(query);
+
+    const matchesStatus =
+      filter === "All" || lead.status === filter;
+
+    return matchesSearch && matchesStatus;
+  });
+
+  const openAddForm = () => {
+    setEditingLead(null);
+    setForm(emptyForm);
+    setShowForm(true);
+  };
+
+  const openEditForm = (lead) => {
+    setEditingLead(lead);
+    setForm({
+      ...emptyForm,
+      ...lead,
+    });
+    setShowForm(true);
+  };
+
+  const saveLead = (e) => {
+    e.preventDefault();
+
+    if (!form.name.trim() || !form.phone.trim()) {
+      alert("Please enter customer name and phone number.");
+      return;
+    }
+
+    if (editingLead) {
+      setLeads((old) =>
+        old.map((lead) =>
+          lead.id === editingLead.id
+            ? { ...form, id: editingLead.id }
+            : lead
+        )
+      );
+    } else {
+      setLeads((old) => [
+        { ...form, id: Date.now() },
+        ...old,
+      ]);
+    }
+
+    setShowForm(false);
+    setForm(emptyForm);
+    setEditingLead(null);
+  };
+
+  const updateStatus = (id, status) => {
+    setLeads((old) =>
+      old.map((lead) =>
+        lead.id === id ? { ...lead, status } : lead
+      )
+    );
+  };
+
+  const deleteLead = (id) => {
+    if (window.confirm("Are you sure you want to delete this lead?")) {
+      setLeads((old) => old.filter((lead) => lead.id !== id));
+    }
+  };
+
   const stats = [
-    { label: "Total Leads", value: "248", change: "+12.8%", icon: "♧" },
-    { label: "Properties", value: "64", change: "+8.2%", icon: "⌂" },
-    { label: "Site Visits", value: "32", change: "+18.4%", icon: "▦" },
-    { label: "Conversions", value: "18", change: "+5.6%", icon: "↗" },
+    { label: "Total Leads", value: leads.length, icon: "♧" },
+    { label: "New Leads", value: leads.filter((l) => l.status === "New").length, icon: "✧" },
+    { label: "Qualified", value: leads.filter((l) => l.status === "Qualified").length, icon: "✓" },
+    { label: "Converted", value: leads.filter((l) => l.status === "Converted").length, icon: "↗" },
   ];
 
   return (
@@ -46,7 +136,7 @@ function Dashboard({ onLogout, email }) {
             >
               <span>{icon}</span>
               {label}
-              {label === "Leads" && <small>12</small>}
+              {label === "Leads" && <small>{leads.length}</small>}
             </button>
           ))}
         </nav>
@@ -70,12 +160,195 @@ function Dashboard({ onLogout, email }) {
 
           <div className="topbar-actions">
             <span className="online-status"><i /> AI Agent Active</span>
-            <button className="notification-button" aria-label="Notifications">♧</button>
             <div className="top-avatar">A</div>
           </div>
         </header>
 
-        {active === "Overview" ? (
+        {active === "Leads" ? (
+          <section className="crm-section">
+            <div className="crm-heading">
+              <div>
+                <h2>Lead Management</h2>
+                <p>Manage and track your customer enquiries.</p>
+              </div>
+              <button className="add-lead-button" onClick={openAddForm}>
+                + Add New Lead
+              </button>
+            </div>
+
+            <div className="stats-grid">
+              {stats.map((item) => (
+                <article className="stat-card" key={item.label}>
+                  <div className="stat-top">
+                    <span>{item.label}</span>
+                    <span className="stat-icon">{item.icon}</span>
+                  </div>
+                  <strong>{item.value}</strong>
+                  <p>Current records</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="dashboard-panel crm-table-panel">
+              <div className="crm-toolbar">
+                <input
+                  className="crm-search"
+                  placeholder="Search name, email or property..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+
+                <select
+                  className="crm-filter"
+                  value={filter}
+                  onChange={(e) => setFilter(e.target.value)}
+                >
+                  <option value="All">All statuses</option>
+                  {statuses.map((status) => (
+                    <option key={status} value={status}>{status}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="table-scroll">
+                <table className="leads-table crm-table">
+                  <thead>
+                    <tr>
+                      <th>Customer</th>
+                      <th>Phone</th>
+                      <th>Interested In</th>
+                      <th>Budget</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {filteredLeads.map((lead) => (
+                      <tr key={lead.id}>
+                        <td>
+                          <strong>{lead.name}</strong>
+                          <small className="customer-email">{lead.email}</small>
+                        </td>
+                        <td>{lead.phone}</td>
+                        <td>{lead.property}</td>
+                        <td>{lead.budget}</td>
+                        <td>
+                          <select
+                            className={`lead-status-select ${lead.status.toLowerCase()}`}
+                            value={lead.status}
+                            onChange={(e) => updateStatus(lead.id, e.target.value)}
+                          >
+                            {statuses.map((status) => (
+                              <option key={status} value={status}>{status}</option>
+                            ))}
+                          </select>
+                        </td>
+                        <td>
+                          <div className="lead-actions">
+                            <button onClick={() => openEditForm(lead)} title="Edit lead">✎</button>
+                            <button onClick={() => deleteLead(lead.id)} title="Delete lead">×</button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+
+                    {filteredLeads.length === 0 && (
+                      <tr>
+                        <td colSpan="6" className="no-leads">
+                          No leads found. Try another search or add a new lead.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+
+              <p className="crm-count">
+                Showing {filteredLeads.length} of {leads.length} leads
+              </p>
+            </div>
+
+            {showForm && (
+              <div className="crm-modal-overlay">
+                <form className="crm-modal" onSubmit={saveLead}>
+                  <div className="crm-modal-heading">
+                    <div>
+                      <h2>{editingLead ? "Edit Lead" : "Add New Lead"}</h2>
+                      <p>Enter customer information below.</p>
+                    </div>
+                    <button type="button" onClick={() => setShowForm(false)}>×</button>
+                  </div>
+
+                  <label>Customer name *</label>
+                  <input
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    placeholder="Customer full name"
+                    required
+                  />
+
+                  <label>Email address</label>
+                  <input
+                    type="email"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    placeholder="customer@email.com"
+                  />
+
+                  <label>Phone number *</label>
+                  <input
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    placeholder="+91 98765 43210"
+                    required
+                  />
+
+                  <label>Interested property</label>
+                  <input
+                    value={form.property}
+                    onChange={(e) => setForm({ ...form, property: e.target.value })}
+                    placeholder="2 BHK Apartment"
+                  />
+
+                  <label>Budget</label>
+                  <input
+                    value={form.budget}
+                    onChange={(e) => setForm({ ...form, budget: e.target.value })}
+                    placeholder="₹50–70 L"
+                  />
+
+                  <label>Lead status</label>
+                  <select
+                    value={form.status}
+                    onChange={(e) => setForm({ ...form, status: e.target.value })}
+                  >
+                    {statuses.map((status) => (
+                      <option key={status} value={status}>{status}</option>
+                    ))}
+                  </select>
+
+                  <label>Follow-up notes</label>
+                  <textarea
+                    value={form.notes}
+                    onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                    placeholder="Add customer requirements or follow-up notes..."
+                    rows="3"
+                  />
+
+                  <div className="crm-modal-actions">
+                    <button type="button" onClick={() => setShowForm(false)}>
+                      Cancel
+                    </button>
+                    <button type="submit">
+                      {editingLead ? "Save Changes" : "Add Lead"}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            )}
+          </section>
+        ) : active === "Overview" ? (
           <>
             <section className="welcome-banner">
               <div>
@@ -94,87 +367,41 @@ function Dashboard({ onLogout, email }) {
                     <span className="stat-icon">{item.icon}</span>
                   </div>
                   <strong>{item.value}</strong>
-                  <p><span className="positive">{item.change}</span> vs last month</p>
+                  <p>Current records</p>
                 </article>
               ))}
             </section>
 
-            <section className="dashboard-content-grid">
-              <article className="dashboard-panel leads-panel">
-                <div className="panel-heading">
-                  <div>
-                    <h3>Recent Leads</h3>
-                    <p>Latest customer enquiries</p>
-                  </div>
-                  <button onClick={() => setActive("Leads")}>View all →</button>
-                </div>
-
-                <div className="table-scroll">
-                  <table className="leads-table">
-                    <thead>
-                      <tr>
-                        <th>Customer</th>
-                        <th>Interested In</th>
-                        <th>Budget</th>
-                        <th>Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {initialLeads.map((lead) => (
-                        <tr key={lead.name}>
-                          <td><strong>{lead.name}</strong></td>
-                          <td>{lead.property}</td>
-                          <td>{lead.budget}</td>
-                          <td><span className={`lead-status ${lead.status.toLowerCase()}`}>{lead.status}</span></td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </article>
-
-              <article className="dashboard-panel activity-panel">
-                <div className="panel-heading">
-                  <div>
-                    <h3>AI Assistant</h3>
-                    <p>Agent activity overview</p>
-                  </div>
-                  <span className="ai-indicator">● Live</span>
-                </div>
-
-                <div className="ai-summary">
-                  <div className="ai-circle">✧</div>
-                  <strong>AI Agent is active</strong>
-                  <p>Your assistant is ready to handle customer enquiries.</p>
-                </div>
-
-                <div className="activity-row">
-                  <span>Conversations today</span>
-                  <strong>28</strong>
-                </div>
-                <div className="activity-row">
-                  <span>Leads captured</span>
-                  <strong>12</strong>
-                </div>
-                <div className="activity-row">
-                  <span>Pending follow-ups</span>
-                  <strong>06</strong>
-                </div>
-              </article>
-            </section>
-
-            <section className="dashboard-panel visits-panel">
+            <section className="dashboard-panel">
               <div className="panel-heading">
                 <div>
-                  <h3>Upcoming Site Visits</h3>
-                  <p>Keep track of your property appointments</p>
+                  <h3>Recent Leads</h3>
+                  <p>Latest customer enquiries</p>
                 </div>
-                <button onClick={() => setActive("Site Visits")}>View schedule →</button>
+                <button onClick={() => setActive("Leads")}>Manage leads →</button>
               </div>
 
-              <div className="empty-visits">
-                <span>▦</span>
-                <p>Site visit calendar will appear here.</p>
+              <div className="table-scroll">
+                <table className="leads-table">
+                  <thead>
+                    <tr>
+                      <th>Customer</th>
+                      <th>Interested In</th>
+                      <th>Budget</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {leads.slice(0, 4).map((lead) => (
+                      <tr key={lead.id}>
+                        <td><strong>{lead.name}</strong></td>
+                        <td>{lead.property}</td>
+                        <td>{lead.budget}</td>
+                        <td>{lead.status}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </section>
           </>
@@ -188,7 +415,8 @@ function Dashboard({ onLogout, email }) {
         )}
 
         <footer className="dashboard-footer">
-          EstateAI © 2026 <span>Real estate intelligence platform</span>
+          EstateAI © 2026
+          <span>Real estate intelligence platform</span>
         </footer>
       </main>
     </div>

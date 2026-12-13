@@ -573,3 +573,264 @@
     display: none;
   }
 }
+
+/* ESTATEAI CRM */
+
+.crm-section {
+  width: 100%;
+}
+
+.crm-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.crm-heading h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+
+.crm-heading p {
+  color: #8994a5;
+  font-size: 12px;
+  margin: 0;
+}
+
+.add-lead-button {
+  background: #172b49;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 12px 17px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.add-lead-button:hover {
+  background: #29486d;
+}
+
+.crm-table-panel {
+  margin-top: 20px;
+}
+
+.crm-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.crm-search,
+.crm-filter,
+.crm-modal input,
+.crm-modal select,
+.crm-modal textarea {
+  border: 1px solid #dfe4ec;
+  border-radius: 7px;
+  padding: 11px 13px;
+  color: #27364d;
+  background: white;
+  outline: none;
+  font: inherit;
+  font-size: 12px;
+}
+
+.crm-search {
+  flex: 1;
+  min-width: 0;
+}
+
+.crm-filter {
+  min-width: 145px;
+}
+
+.crm-search:focus,
+.crm-filter:focus,
+.crm-modal input:focus,
+.crm-modal select:focus,
+.crm-modal textarea:focus {
+  border-color: #bd9a5b;
+  box-shadow: 0 0 0 3px rgba(189,154,91,.1);
+}
+
+.customer-email {
+  display: block;
+  color: #929bad;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.lead-status-select {
+  border: 0;
+  border-radius: 20px;
+  padding: 6px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  outline: none;
+}
+
+.lead-status-select.new {
+  color: #99712f;
+  background: #fff5df;
+}
+
+.lead-status-select.contacted {
+  color: #3978ae;
+  background: #eaf4ff;
+}
+
+.lead-status-select.qualified {
+  color: #27845d;
+  background: #e7f7ef;
+}
+
+.lead-status-select.converted {
+  color: #7654a3;
+  background: #f1eafe;
+}
+
+.lead-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.lead-actions button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #e7ebf1;
+  border-radius: 6px;
+  background: white;
+  color: #62718a;
+  font-size: 15px;
+}
+
+.lead-actions button:hover {
+  background: #f5f0e6;
+  color: #98733c;
+}
+
+.no-leads {
+  text-align: center !important;
+  padding: 35px !important;
+  color: #929bad !important;
+}
+
+.crm-count {
+  color: #929bad;
+  font-size: 10px;
+  margin: 17px 0 0;
+}
+
+.crm-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 25, 44, .62);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.crm-modal {
+  background: white;
+  width: 100%;
+  max-width: 490px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.crm-modal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.crm-modal-heading h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px;
+  margin: 0 0 5px;
+}
+
+.crm-modal-heading p {
+  color: #8994a5;
+  font-size: 11px;
+  margin: 0;
+}
+
+.crm-modal-heading button {
+  background: transparent;
+  border: 0;
+  font-size: 24px;
+  color: #7d899b;
+}
+
+.crm-modal label {
+  font-size: 11px;
+  color: #344158;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+.crm-modal input,
+.crm-modal select,
+.crm-modal textarea {
+  width: 100%;
+}
+
+.crm-modal textarea {
+  resize: vertical;
+}
+
+.crm-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.crm-modal-actions button {
+  border: 1px solid #e1e5ec;
+  border-radius: 7px;
+  padding: 11px 16px;
+  background: white;
+  color: #53647c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.crm-modal-actions button[type="submit"] {
+  background: #172b49;
+  border-color: #172b49;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .crm-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .crm-toolbar {
+    flex-direction: column;
+  }
+
+  .crm-filter {
+    width: 100%;
+  }
+
+  .crm-modal {
+    padding: 18px;
+  }
+}
