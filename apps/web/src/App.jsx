@@ -1,15 +1,68 @@
 import { useState } from "react";
 
+
 const initialLeads = [
-  { name: "Rahul Sharma", property: "3 BHK Apartment", budget: "₹75–90 L", status: "New" },
-  { name: "Priya Verma", property: "Villa", budget: "₹1.2–1.5 Cr", status: "Contacted" },
-  { name: "Amit Patel", property: "2 BHK Flat", budget: "₹45–55 L", status: "Qualified" },
-  { name: "Neha Singh", property: "Commercial Space", budget: "₹80–95 L", status: "New" },
+  { id: 1, name: "Rahul Sharma", property: "3 BHK Apartment", budget: "Rs. 75-90 L", status: "New" },
+  { id: 2, name: "Priya Verma", property: "Villa", budget: "Rs. 1.2-1.5 Cr", status: "Contacted" },
+  { id: 3, name: "Amit Patel", property: "2 BHK Flat", budget: "Rs. 45-55 L", status: "Qualified" },
+  { id: 4, name: "Neha Singh", property: "Commercial Space", budget: "Rs. 80-95 L", status: "New" },
+];
+
+const initialProperties = [
+  {
+    id: 101,
+    title: "Premium 3 BHK Apartment",
+    type: "Apartment",
+    location: "Arera Colony, Bhopal",
+    price: "Rs. 85 L",
+    bedrooms: 3,
+    area: "1650 sq.ft.",
+    status: "Available",
+  },
+  {
+    id: 102,
+    title: "Luxury Independent Villa",
+    type: "Villa",
+    location: "Kolar Road, Bhopal",
+    price: "Rs. 1.4 Cr",
+    bedrooms: 4,
+    area: "2400 sq.ft.",
+    status: "Available",
+  },
+  {
+    id: 103,
+    title: "Modern 2 BHK Flat",
+    type: "Apartment",
+    location: "Hoshangabad Road, Bhopal",
+    price: "Rs. 52 L",
+    bedrooms: 2,
+    area: "1100 sq.ft.",
+    status: "Sold",
+  },
 ];
 function Dashboard({ onLogout, email }) {
   const [active, setActive] = useState("Overview");
 
   const [leads, setLeads] = useState(initialLeads);
+
+const [properties, setProperties] = useState(initialProperties);
+const [propertySearch, setPropertySearch] = useState("");
+const [propertyFilter, setPropertyFilter] = useState("All");
+const [showPropertyForm, setShowPropertyForm] = useState(false);
+const [editingProperty, setEditingProperty] = useState(null);
+
+const emptyPropertyForm = {
+  title: "",
+  type: "Apartment",
+  location: "",
+  price: "",
+  bedrooms: 2,
+  area: "",
+  status: "Available",
+};
+
+const [propertyForm, setPropertyForm] = useState(emptyPropertyForm);
+
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
   const [showForm, setShowForm] = useState(false);
@@ -52,6 +105,21 @@ function Dashboard({ onLogout, email }) {
 
     return matchesSearch && matchesStatus;
   });
+
+const filteredProperties = properties.filter((property) => {
+  const query = propertySearch.toLowerCase();
+
+  const matchesSearch =
+    property.title.toLowerCase().includes(query) ||
+    property.location.toLowerCase().includes(query) ||
+    property.type.toLowerCase().includes(query);
+
+  const matchesStatus =
+    propertyFilter === "All" || property.status === propertyFilter;
+
+  return matchesSearch && matchesStatus;
+});
+
 
   const openAddForm = () => {
     setEditingLead(null);
@@ -103,6 +171,63 @@ function Dashboard({ onLogout, email }) {
       )
     );
   };
+
+const openAddPropertyForm = () => {
+  setEditingProperty(null);
+  setPropertyForm(emptyPropertyForm);
+  setShowPropertyForm(true);
+};
+
+const openEditPropertyForm = (property) => {
+  setEditingProperty(property);
+  setPropertyForm({ ...emptyPropertyForm, ...property });
+  setShowPropertyForm(true);
+};
+
+const saveProperty = (e) => {
+  e.preventDefault();
+
+  if (!propertyForm.title.trim() || !propertyForm.location.trim() || !propertyForm.price.trim()) {
+    alert("Please enter property title, location and price.");
+    return;
+  }
+
+  if (editingProperty) {
+    setProperties((old) =>
+      old.map((property) =>
+        property.id === editingProperty.id
+          ? { ...propertyForm, id: editingProperty.id }
+          : property
+      )
+    );
+  } else {
+    setProperties((old) => [
+      { ...propertyForm, id: Date.now() },
+      ...old,
+    ]);
+  }
+
+  setShowPropertyForm(false);
+  setPropertyForm(emptyPropertyForm);
+  setEditingProperty(null);
+};
+
+const updatePropertyStatus = (id, status) => {
+  setProperties((old) =>
+    old.map((property) =>
+      property.id === id ? { ...property, status } : property
+    )
+  );
+};
+
+const deleteProperty = (id) => {
+  if (window.confirm("Are you sure you want to delete this property?")) {
+    setProperties((old) =>
+      old.filter((property) => property.id !== id)
+    );
+  }
+};
+
 
   const deleteLead = (id) => {
     if (window.confirm("Are you sure you want to delete this lead?")) {
@@ -164,7 +289,194 @@ function Dashboard({ onLogout, email }) {
           </div>
         </header>
 
-        {active === "Leads" ? (
+{active === "Properties" ? (
+  <section className="crm-section">
+    <div className="crm-heading">
+      <div>
+        <h2>Property Management</h2>
+        <p>Manage your real estate inventory.</p>
+      </div>
+      <button className="add-lead-button" onClick={openAddPropertyForm}>
+        + Add Property
+      </button>
+    </div>
+
+    <div className="stats-grid">
+      {[
+        ["Total Properties", properties.length],
+        ["Available", properties.filter(p => p.status === "Available").length],
+        ["Sold", properties.filter(p => p.status === "Sold").length],
+        ["Rented", properties.filter(p => p.status === "Rented").length],
+      ].map(([label, value]) => (
+        <article className="stat-card" key={label}>
+          <div className="stat-top"><span>{label}</span></div>
+          <strong>{value}</strong>
+          <p>Property records</p>
+        </article>
+      ))}
+    </div>
+
+    <div className="dashboard-panel crm-table-panel">
+      <div className="crm-toolbar">
+        <input
+          className="crm-search"
+          placeholder="Search property or location..."
+          value={propertySearch}
+          onChange={(e) => setPropertySearch(e.target.value)}
+        />
+
+        <select
+          className="crm-filter"
+          value={propertyFilter}
+          onChange={(e) => setPropertyFilter(e.target.value)}
+        >
+          <option value="All">All statuses</option>
+          <option value="Available">Available</option>
+          <option value="Sold">Sold</option>
+          <option value="Rented">Rented</option>
+        </select>
+      </div>
+
+      <div className="table-scroll">
+        <table className="leads-table crm-table">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Type</th>
+              <th>Location</th>
+              <th>Price</th>
+              <th>Bedrooms</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filteredProperties.map((property) => (
+              <tr key={property.id}>
+                <td>
+                  <strong>{property.title}</strong>
+                  <small className="customer-email">{property.area}</small>
+                </td>
+                <td>{property.type}</td>
+                <td>{property.location}</td>
+                <td>{property.price}</td>
+                <td>{property.bedrooms} BHK</td>
+                <td>
+                  <select
+                    className={`lead-status-select ${property.status.toLowerCase()}`}
+                    value={property.status}
+                    onChange={(e) => updatePropertyStatus(property.id, e.target.value)}
+                  >
+                    <option value="Available">Available</option>
+                    <option value="Sold">Sold</option>
+                    <option value="Rented">Rented</option>
+                  </select>
+                </td>
+                <td>
+                  <div className="lead-actions">
+                    <button onClick={() => openEditPropertyForm(property)}>✎</button>
+                    <button onClick={() => deleteProperty(property.id)}>×</button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+
+            {filteredProperties.length === 0 && (
+              <tr>
+                <td colSpan="7" className="no-leads">No properties found.</td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      <p className="crm-count">
+        Showing {filteredProperties.length} of {properties.length} properties
+      </p>
+    </div>
+
+    {showPropertyForm && (
+      <div className="crm-modal-overlay">
+        <form className="crm-modal" onSubmit={saveProperty}>
+          <div className="crm-modal-heading">
+            <div>
+              <h2>{editingProperty ? "Edit Property" : "Add New Property"}</h2>
+              <p>Enter property details.</p>
+            </div>
+            <button type="button" onClick={() => setShowPropertyForm(false)}>×</button>
+          </div>
+
+          <label>Property title *</label>
+          <input
+            value={propertyForm.title}
+            onChange={(e) => setPropertyForm({...propertyForm, title:e.target.value})}
+            placeholder="Premium 3 BHK Apartment"
+            required
+          />
+
+          <label>Property type</label>
+          <select
+            value={propertyForm.type}
+            onChange={(e) => setPropertyForm({...propertyForm, type:e.target.value})}
+          >
+            <option>Apartment</option>
+            <option>Villa</option>
+            <option>Independent House</option>
+            <option>Plot</option>
+            <option>Commercial</option>
+          </select>
+
+          <label>Location *</label>
+          <input
+            value={propertyForm.location}
+            onChange={(e) => setPropertyForm({...propertyForm, location:e.target.value})}
+            placeholder="Arera Colony, Bhopal"
+            required
+          />
+
+          <label>Price *</label>
+          <input
+            value={propertyForm.price}
+            onChange={(e) => setPropertyForm({...propertyForm, price:e.target.value})}
+            placeholder="Rs. 85 L"
+            required
+          />
+
+          <label>Bedrooms (BHK)</label>
+          <input
+            type="number"
+            min="0"
+            value={propertyForm.bedrooms}
+            onChange={(e) => setPropertyForm({...propertyForm, bedrooms:e.target.value})}
+          />
+
+          <label>Area</label>
+          <input
+            value={propertyForm.area}
+            onChange={(e) => setPropertyForm({...propertyForm, area:e.target.value})}
+            placeholder="1650 sq.ft."
+          />
+
+          <label>Availability status</label>
+          <select
+            value={propertyForm.status}
+            onChange={(e) => setPropertyForm({...propertyForm, status:e.target.value})}
+          >
+            <option>Available</option>
+            <option>Sold</option>
+            <option>Rented</option>
+          </select>
+
+          <div className="crm-modal-actions">
+            <button type="button" onClick={() => setShowPropertyForm(false)}>Cancel</button>
+            <button type="submit">{editingProperty ? "Save Changes" : "Add Property"}</button>
+          </div>
+        </form>
+      </div>
+    )}
+  </section>
+) : active === "Leads" ? (
+
           <section className="crm-section">
             <div className="crm-heading">
               <div>
