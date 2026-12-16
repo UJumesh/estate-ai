@@ -834,3 +834,471 @@
     padding: 18px;
   }
 }
+
+.ai-workspace {
+  width: 100%;
+}
+
+.ai-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.6fr);
+  gap: 18px;
+}
+
+.ai-settings-panel,
+.ai-chat-panel {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e8ecf2;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(23, 43, 73, 0.04);
+}
+
+.ai-settings-panel {
+  padding: 22px;
+}
+
+.ai-settings-panel h3 {
+  margin: 0 0 22px;
+  color: #243650;
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+}
+
+.ai-settings-panel label {
+  display: block;
+  margin-bottom: 8px;
+  color: #53647c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ai-settings-panel select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #dfe4ec;
+  border-radius: 7px;
+  background: #fff;
+  color: #27364d;
+  font: inherit;
+  font-size: 12px;
+}
+
+.ai-info-card {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 10px;
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid #edf0f4;
+  border-radius: 9px;
+}
+
+.ai-info-card > span {
+  grid-row: span 2;
+  color: #a78242;
+  font-size: 19px;
+}
+
+.ai-info-card strong {
+  align-self: center;
+  color: #27364d;
+  font-size: 11px;
+}
+
+.ai-info-card p {
+  margin: 5px 0 0;
+  color: #8994a5;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.ai-chat-panel {
+  display: flex;
+  min-height: 480px;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ai-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 17px 20px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.ai-avatar {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  background: #172b49;
+  color: #e2c17e;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+}
+
+.ai-chat-header strong,
+.ai-chat-header span {
+  display: block;
+}
+
+.ai-chat-header strong {
+  color: #27364d;
+  font-size: 12px;
+}
+
+.ai-chat-header span {
+  margin-top: 5px;
+  color: #8994a5;
+  font-size: 10px;
+}
+
+.ai-chat-header span i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #36a879;
+}
+
+.ai-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  background: #fafbfd;
+}
+
+.ai-message {
+  max-width: min(85%, 440px);
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.bot-message {
+  align-self: flex-start;
+  border: 1px solid #edf0f4;
+  border-bottom-left-radius: 4px;
+  background: #fff;
+  color: #53647c;
+}
+
+.user-message {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: #172b49;
+  color: #fff;
+}
+
+.ai-chat-input {
+  display: flex;
+  gap: 9px;
+  padding: 15px 20px 8px;
+}
+
+.ai-chat-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid #dfe4ec;
+  border-radius: 7px;
+  background: #f8f9fb;
+  color: #8994a5;
+  font: inherit;
+  font-size: 11px;
+}
+
+.ai-chat-input button {
+  padding: 0 17px;
+  border: 0;
+  border-radius: 7px;
+  background: #172b49;
+  color: #fff;
+  font-size: 11px;
+}
+
+.ai-chat-input button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ai-demo-note {
+  margin: 0;
+  padding: 0 20px 15px;
+  color: #929bad;
+  font-size: 10px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .ai-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-chat-panel {
+    min-height: 420px;
+  }
+}
+/* ESTATEAI LOGIN PAGE */
+
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f5f7fb;
+  color: #17243b;
+  font-family: Arial, sans-serif;
+}
+
+.brand-panel {
+  background: linear-gradient(145deg, #14243e, #244b78);
+  color: white;
+  padding: 65px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.brand-content {
+  max-width: 520px;
+  margin: auto;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.brand-mark {
+  width: 43px;
+  height: 43px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #36a7e8;
+  color: white;
+  border-radius: 12px;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo-light {
+  color: #43b5f5;
+}
+
+.brand-copy {
+  margin-top: 100px;
+}
+
+.brand-tag {
+  color: #69c6ff;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.brand-copy h1 {
+  font-size: 48px;
+  line-height: 1.15;
+  margin: 22px 0;
+}
+
+.brand-copy p {
+  color: #c5d3e5;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.brand-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 65px;
+}
+
+.brand-stats strong {
+  display: block;
+  font-size: 27px;
+}
+
+.brand-stats span {
+  color: #c5d3e5;
+  font-size: 12px;
+}
+
+.brand-footer {
+  color: #c5d3e5;
+  font-size: 12px;
+}
+
+.auth-card {
+  width: min(100% - 48px, 440px);
+  margin: auto;
+  padding: 40px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 15px 50px rgba(20, 36, 62, 0.09);
+}
+
+@media (max-width: 800px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-panel {
+    padding: 35px 25px;
+  }
+
+  .brand-copy {
+    margin-top: 45px;
+  }
+
+  .brand-copy h1 {
+    font-size: 34px;
+  }
+
+  .brand-stats {
+    margin-top: 35px;
+  }
+
+  .auth-card {
+    margin: 30px auto;
+    padding: 28px;
+  }
+}
+
+/* ESTATEAI LOGIN FORM LAYOUT */
+
+.form-panel {
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+  box-sizing: border-box;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+  padding: 42px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(20, 36, 62, 0.08);
+}
+
+.form-heading {
+  margin-bottom: 30px;
+}
+
+.form-eyebrow {
+  color: #299bd8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.form-heading h2 {
+  color: #17243b;
+  font-size: 29px;
+  margin: 15px 0 10px;
+}
+
+.form-heading p {
+  color: #718096;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.auth-card form > label,
+.label-row label {
+  display: block;
+  color: #26364d;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 17px 0 8px;
+}
+
+.auth-card input:not([type="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 13px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #17243b;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.auth-card input:focus {
+  outline: none;
+  border-color: #299bd8;
+  box-shadow: 0 0 0 3px rgba(41, 155, 216, 0.12);
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.password-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.password-wrap input {
+  flex: 1;
+}
+
+.text-button,
+.password-toggle {
+  border: none;
+  background: transparent;
+  color: #1689c5;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.remember-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0;
+  font-size: 14px;
+}
+
+.remember-row input {
+  width: auto;
+}
+
+.mobile-brand {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .form-panel {
+    padding: 25px 18px;
+  }
+
+  .auth-card {
+    padding: 28px 22px;
+  }
+}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 
 const initialLeads = [
@@ -43,7 +43,42 @@ const initialProperties = [
 function Dashboard({ onLogout, email }) {
   const [active, setActive] = useState("Overview");
 
-  const [leads, setLeads] = useState(initialLeads);
+ const [leads, setLeads] = useState([]);
+const [leadsLoading, setLeadsLoading] = useState(true);
+
+useEffect(() => {
+  const loadLeads = async () => {
+    try {
+      const response = await fetch(
+        "http://127.0.0.1:8000/api/v1/leads/"
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to load leads");
+      }
+
+      const data = await response.json();
+
+      const formattedLeads = data.map((lead) => ({
+        ...lead,
+        property: lead.property_type || "",
+        status:
+          lead.status.charAt(0).toUpperCase() +
+          lead.status.slice(1),
+      }));
+
+      setLeads(formattedLeads);
+    } catch (error) {
+      console.error("Leads loading error:", error);
+      alert("Unable to load leads from backend.");
+    } finally {
+      setLeadsLoading(false);
+    }
+  };
+
+  loadLeads();
+}, []);
+
 
 const [properties, setProperties] = useState(initialProperties);
 const [propertySearch, setPropertySearch] = useState("");
@@ -289,7 +324,81 @@ const deleteProperty = (id) => {
           </div>
         </header>
 
-{active === "Properties" ? (
+{active === "AI Assistant" ? (
+  <section className="ai-workspace">
+    <div className="crm-heading">
+      <div>
+        <h2>EstateAI Sales Assistant</h2>
+        <p>Your intelligent real estate conversation workspace.</p>
+      </div>
+      <span className="online-status"><i /> Demo Mode</span>
+    </div>
+
+    <div className="ai-layout">
+      <aside className="ai-settings-panel">
+        <h3>Assistant Settings</h3>
+
+        <label htmlFor="ai-language">Conversation Language</label>
+        <select id="ai-language">
+          <option>English</option>
+          <option>Hindi</option>
+          <option>Hinglish</option>
+        </select>
+
+        <div className="ai-info-card">
+          <span>✧</span>
+          <strong>Lead Qualification</strong>
+          <p>Collect budget, location and property preferences.</p>
+        </div>
+
+        <div className="ai-info-card">
+          <span>⌂</span>
+          <strong>Property Matching</strong>
+          <p>Explore properties from your agency inventory.</p>
+        </div>
+      </aside>
+
+      <div className="ai-chat-panel">
+        <div className="ai-chat-header">
+          <div className="ai-avatar">E</div>
+          <div>
+            <strong>EstateAI Assistant</strong>
+            <span><i /> Ready to assist</span>
+          </div>
+        </div>
+
+        <div className="ai-messages">
+          <div className="ai-message bot-message">
+            Hello! Welcome to EstateAI. 👋
+            <br />
+            I can help you find the right property.
+            <br />
+            What's your preferred location and budget?
+          </div>
+
+          <div className="ai-message user-message">
+            I am looking for a 2 BHK in Bhopal.
+          </div>
+
+          <div className="ai-message bot-message">
+            Great! What's your approximate budget?
+            <br />
+            You can also tell me whether you prefer an apartment or independent house.
+          </div>
+        </div>
+
+        <div className="ai-chat-input">
+          <input
+            placeholder="AI chat will be connected in the next stage..."
+            disabled
+          />
+          <button disabled>Send</button>
+        </div>
+        <p className="ai-demo-note">Preview conversation · AI model not connected yet</p>
+      </div>
+    </div>
+  </section>
+) : active === "Properties" ? (
   <section className="crm-section">
     <div className="crm-heading">
       <div>
