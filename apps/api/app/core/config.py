@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     mongodb_url: str = "mongodb://localhost:27017"
     mongodb_database: str = "estateai"
     ollama_base_url: str = "http://localhost:11434"
-    ollama_model: str = "qwen2.5:3b"
+    ollama_model: str = "llama3.2:3b"
     frontend_url: str = "http://localhost:5173"
 
     model_config = SettingsConfigDict(

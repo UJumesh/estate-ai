@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-
+import "./styles.css";
 
 const initialLeads = [
   { id: 1, name: "Rahul Sharma", property: "3 BHK Apartment", budget: "Rs. 75-90 L", status: "New" },
